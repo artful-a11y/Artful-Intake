@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artful Impressions Customs — Customer Intake</title>
+  <style>
+    :root{
+      --rose:#ff2e83; --fuchsia:#c62bff; --ink:#1f2430; --bg1:#fff7fb; --bg2:#f5edff;
+      --card:#ffffff; --ok:#1aa251; --warn:#c23d3d; --line:#efe3ff;
+    }
+    html,body{height:100%}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%)}
+    .container{max-width:1100px;margin:0 auto;padding:32px 18px 80px}
+    header.hero{background:radial-gradient(1200px 600px at 0% -10%, #ffd7ea 0, transparent 55%),radial-gradient(1200px 600px at 110% 0%, #e9dbff 0, transparent 50%);border-radius:24px;padding:26px 20px;margin-bottom:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 10px 30px rgba(198,43,255,.12);border:1px solid var(--line)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:46px;height:46px;border-radius:12px;background:radial-gradient(14px 14px at 50% 62%, #fff 0 60%, transparent 60%),radial-gradient(70px 70px at 50% 50%, var(--rose) 0 60%, var(--fuchsia) 60%);border:2px solid #ffd0ea;box-shadow:0 6px 14px rgba(255,46,131,.25) inset}
+    .hero h1{margin:0 0 6px;font-size:clamp(26px, 3.6vw, 40px);background:linear-gradient(90deg,var(--rose),var(--fuchsia));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+    .hero p{margin:0;color:#4b375f}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #f5e9ff;color:#7a228f;font-weight:600}
+    .card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06);border:1px solid var(--line);margin-bottom:18px}
+    h2.section-title{margin:0 0 14px;font-size:clamp(20px,2.6vw,26px);color:#7a228f;display:flex;align-items:center;gap:10px}
+    h2.section-title span{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px #ffd6ea inset;display:inline-block}
+    form{display:grid;gap:18px}
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+    .col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-3{grid-column:span 3}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+    @media (max-width:820px){.col-6,.col-4,.col-3,.col-8{grid-column:span 12}}
+    label{display:block;font-weight:600;margin:0 0 6px}
+    .req{color:var(--rose)}
+    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],input[type="number"],select,textarea{width:100%;box-sizing:border-box;border:1px solid #e7d9ff;border-radius:10px;padding:12px 12px;background:#fff;outline:none;transition:border-color .15s, box-shadow .15s}
+    textarea{min-height:96px;resize:vertical}
+    input:focus, select:focus, textarea:focus{border-color:#cdb4ff;box-shadow:0 0 0 3px #f2eaff}
+    .hint{font-size:.875rem;color:#5d5d78}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 18px rgba(198,43,255,.18);transition:transform .06s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;background:linear-gradient(180deg, var(--fuchsia), var(--rose));color:white}
+    .btn.secondary{background:linear-gradient(180deg,#ffa4d0, #ff2e83)}
+    .btn.ghost{background:#fff;color:#7a228f;border:1px solid #efdfff;box-shadow:none}
+    .btn:active{transform:translateY(1px)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:#fff;border:1px dashed #ffd1f0;color:#8d0051}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:8px 10px;border-radius:999px;background:#fff;border:1px solid #f0e9ff;font-size:.9rem}
+    .divider{height:1px;background:linear-gradient(90deg, #ffd4ed, #e3d8ff);margin:6px 0 2px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .alert{padding:10px 12px;border-radius:10px;background:#fff4f4;color:#7b1d1d;border:1px solid #ffdcdc;display:none}
+    .toast{position:fixed;right:18px;bottom:18px;background:#111827;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+    .muted{color:#6b6b86}
+    .success{color:var(--ok)}
+    .item{border:1px dashed #eadcff;padding:14px;border-radius:12px;background:#fcfbff;margin-bottom:10px}
+    .item h3{margin:0 0 10px;color:#6a2ab0;font-size:1.05rem}
+    footer{margin-top:30px;color:#6b6b86;font-size:.9rem;text-align:center}
+    .notice{border:1px dashed var(--rose);background:#fff0f7;color:#7a0052;border-radius:12px;padding:16px;margin:10px 0 18px;font-size:.95rem;line-height:1.6}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" role="banner">
+      <div class="logo" aria-label="Artful Impressions Customs">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>Artful Impressions Customs</h1>
+          <p>Customer Intake Questionnaire • Apparel • Party Favors • Shoe Themes</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="12" r="6" fill="#ff2e83"/><circle cx="16" cy="12" r="6" fill="#c62bff" fill-opacity=".85"/></svg> Pink &amp; Fuchsia</span>
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>Important Production Information</strong><br>
+      • All custom apparel and shoes are <strong>7–10 business days</strong> of production.<br>
+      • All other custom orders: <strong>5–7 business days</strong>.<br>
+      • Rush orders: <strong>$25 fee</strong>, turnaround in <strong>2–3 business days</strong>.<br>
+      • <span style="color:var(--warn);font-weight:600;">NO NEXT DAY ORDERS.</span>
+    </div>
+
+    <!-- EMAIL ROUTING (FormSubmit) + SHEETS LOGGING (Apps Script fetch) -->
+    <form id="intakeForm" action="https://formsubmit.co/artful@thrillmobilegaming.info" method="POST" enctype="multipart/form-data" novalidate>
+      <!-- FormSubmit hidden config -->
+      <input type="hidden" name="_subject" value="New Artful Impressions Intake Submission">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://artfulimpressions.shop/thank-you">
+      <!-- Full JSON summary for your email -->
+      <input type="hidden" name="payload_json" id="payload_json">
+      <!-- Apps Script endpoint -->
+      <input type="hidden" id="apps_script_url" value="PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE">
+
+      <div class="card">
+        <h2 class="section-title"><span></span> Primary Contact</h2>
+        <div class="grid">
+          <div class="col-6">
+            <label for="first">First name <span class="req">*</span></label>
+            <input id="first" name="first" autocomplete="given-name" required />
+          </div>
+          <div class="col-6">
+            <label for="last">Last name <span class="req">*</span></label>
+            <input id="last" name="last" autocomplete="family-name" required />
+          </div>
+          <div class="col-6">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="col-6">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="###-###-####" pattern="^\\d{3}[- ]?\\d{3}[- ]?\\d{4}$" required />
+            <p class="hint">Format: 555-555-5555</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span></span> Project Overview</h2>
+        <div class="grid">
+          <div class="col-12">
+            <label>Project type <span class="req">*</span></label>
+            <div class="chips" role="group" aria-labelledby="types">
+              <label class="chip"><input type="checkbox" name="types" value="Apparel" /> Apparel</label>
+              <label class="chip"><input type="checkbox" name="types" value="Party Favors" /> Party Favors</label>
+              <label class="chip"><input type="checkbox" name="types" value="Shoe Themes" /> Shoe Themes</label>
+              <label class="chip"><input type="checkbox" name="types" value="Other" /> Other</label>
+            </div>
+            <p class="hint">Check all that apply.</p>
+          </div>
+          <div class="col-6">
+            <label for="event">Event / Theme name <span class="req">*</span></label>
+            <input id="event" name="event" placeholder="e.g., Birthday, Graduation, Baby Shower" required />
+          </div>
+          <div class="col-6">
+            <label for="deadline">Need-by date</label>
+            <input id="deadline" name="deadline" type="date" />
+          </div>
+          <div class="col-6">
+            <label for="colors">Color scheme(s) <span class="req">*</span></label>
+            <input id="colors" name="colors" placeholder="e.g., Hot pink, black, gold" required />
+          </div>
+          <div class="col-6">
+            <label for="style">Style / vibe</label>
+            <input id="style" name="style" placeholder="e.g., Bold, script, elegant, rhinestone" />
+          </div>
+          <div class="col-6">
+            <label for="budget">Estimated budget</label>
+            <input id="budget" name="budget" type="number" min="0" step="1" placeholder="e.g., 150" />
+          </div>
+          <div class="col-6">
+            <label class="inline"><input id="rush" name="rush" type="checkbox" /> Rush order?</label>
+            <p class="hint">Rush availability depends on schedule; fees may apply.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="apparelCard">
+        <h2 class="section-title"><span></span> Apparel Details</h2>
+        <div id="apparelList"></div>
+        <div class="toolbar">
+          <button type="button" class="btn secondary" id="addApparel">+ Add Apparel Item</button>
+          <span class="pill">Tip: Add one line per distinct item or size run.</span>
+        </div>
+      </div>
+
+      <template id="tplApparel">
+        <div class="item" data-apparel>
+          <div class="row" style="justify-content:space-between">
+            <h3>Apparel Item</h3>
+            <button type="button" class="btn ghost" data-remove>Remove</button>
+          </div>
+          <div class="grid">
+            <div class="col-4">
+              <label>Type <span class="req">*</span></label>
+              <select name="a_type" required>
+                <option value="">Select…</option>
+                <option>T-Shirt</option><option>Hoodie</option><option>Sweatshirt</option>
+                <option>Onesie</option><option>Jacket</option><option>Other</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label>Print method <span class="req">*</span></label>
+              <select name="a_method" required>
+                <option value="">Select…</option>
+                <option>Rhinestone</option><option>Vinyl</option><option>DTF</option>
+                <option>Sublimation</option><option>Embroidery</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label>Quantity <span class="req">*</span></label>
+              <input name="a_qty" type="number" min="1" placeholder="e.g., 12" required />
+            </div>
+            <div class="col-12">
+              <label>Sizes / Notes</label>
+              <input name="a_sizes" placeholder="e.g., 2S, 4M, 3L, 3XL — plus placement notes" />
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div class="card" id="favorsCard">
+        <h2 class="section-title"><span></span> Party Favors</h2>
+        <div id="favorList"></div>
+        <div class="toolbar">
+          <button type="button" class="btn secondary" id="addFavor">+ Add Favor</button>
+          <span class="pill">Tip: One line per favor type (chip bags, water bottles, etc.).</span>
+        </div>
+      </div>
+
+      <template id="tplFavor">
+        <div class="item" data-favor>
+          <div class="row" style="justify-content:space-between">
+            <h3>Favor Item</h3>
+            <button type="button" class="btn ghost" data-remove>Remove</button>
+          </div>
+          <div class="grid">
+            <div class="col-6">
+              <label>Favor type <span class="req">*</span></label>
+              <select name="f_type" required>
+                <option value="">Select…</option>
+                <option>Chip Bags</option><option>Water Bottle Labels</option><option>Candy Wrappers</option>
+                <option>Capri Sun Labels</option><option>Pringles</option><option>Swiss Miss</option>
+                <option>Rice Krispy Treats</option><option>Hershey Bars</option><option>M&amp;M's</option>
+                <option>Napkins</option><option>Plates</option><option>Cups</option><option>Shot Glasses</option>
+                <option>Gift Boxes</option><option>Other</option>
+              </select>
+            </div>
+            <div class="col-3">
+              <label>Quantity <span class="req">*</span></label>
+              <input name="f_qty" type="number" min="1" placeholder="e.g., 25" required />
+            </div>
+            <div class="col-3">
+              <label>Color/Finish</label>
+              <input name="f_finish" placeholder="e.g., glossy, clear cups, white napkins" />
+            </div>
+            <div class="col-12">
+              <label>Notes</label>
+              <input name="f_notes" placeholder="Placement, packaging, bundles, etc." />
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div class="card" id="shoeCard">
+        <h2 class="section-title"><span></span> Shoe Themes</h2>
+        <div class="grid">
+          <div class="col-4">
+            <label for="shoeBrand">Shoe brand/model</label>
+            <input id="shoeBrand" name="shoeBrand" placeholder="e.g., Nike AF1, Converse, Slides" />
+          </div>
+          <div class="col-4">
+            <label for="shoeSize">Size</label>
+            <input id="shoeSize" name="shoeSize" placeholder="e.g., Women 8 / Men 6.5 / Kids 3" />
+          </div>
+          <div class="col-4">
+            <label for="shoeBase">Base color</label>
+            <input id="shoeBase" name="shoeBase" placeholder="e.g., white base, black base" />
+          </div>
+          <div class="col-12">
+            <label for="shoeNotes">Design notes</label>
+            <input id="shoeNotes" name="shoeNotes" placeholder="Graphic placement, bling, characters, etc." />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span></span> Inspiration Uploads</h2>
+        <div class="grid">
+          <div class="col-12">
+            <label for="inspo">Upload inspo (images/logos) <span class="req">*</span></label>
+            <input id="inspo" name="inspo" type="file" accept="image/*,.pdf" multiple required />
+            <p class="hint">Add screenshots, logos, or sample photos. You can also paste a link below.</p>
+          </div>
+          <div class="col-12">
+            <label for="links">Links (Pinterest/IG/Drive/etc.)</label>
+            <input id="links" name="links" placeholder="https://..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span></span> Additional Comments</h2>
+        <textarea id="comments" name="comments" placeholder="Anything else we should know? Names, dates, photo placements, packaging, timelines, etc."></textarea>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title"><span></span> Confirm & Submit</h2>
+        <div class="grid">
+          <div class="col-12">
+            <label class="inline">
+              <input id="terms" name="terms" type="checkbox" required /> I understand design proofs and production times vary by project size and complexity. <span class="req">*</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert" id="alert" role="alert" aria-live="assertive"></div>
+      <div class="row" style="justify-content:space-between">
+        <button type="button" class="btn ghost" id="saveDraft" name="saveDraft">Save Draft</button>
+        <div class="row">
+          <button type="button" class="btn ghost" id="previewBtn" name="previewBtn">Preview</button>
+          <button type="submit" class="btn">Submit Intake</button>
+        </div>
+      </div>
+    </form>
+
+    <footer>
+      <p class="muted"><strong>Contact — Artful Impressions Customs</strong><br>
+      Email: <a href="mailto:hello@artfulimpressions.shop">hello@artfulimpressions.shop</a><br>
+      Website: <a href="https://artfulimpressions.shop" target="_blank" rel="noopener">artfulimpressions.shop</a></p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="previewDlg">
+    <style>
+      dialog{max-width:760px;border:1px solid #eee8ff;border-radius:16px;padding:0;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+      dialog::backdrop{background:rgba(50,32,80,.35)}
+      .dlg-head{padding:16px 18px;background:#faf8ff;border-bottom:1px solid #eee8ff;display:flex;justify-content:space-between;align-items:center}
+      .dlg-body{padding:18px}
+      .grid{display:grid;gap:8px;grid-template-columns:repeat(12,1fr)}
+      .col-12{grid-column:span 12}
+    </style>
+    <div class="dlg-head">
+      <strong>Intake Preview</strong>
+      <button class="btn ghost" id="closePreview">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div id="previewContent">Loading…</div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px">
+        <button class="btn ghost" id="printBtn">Print</button>
+        <button class="btn" id="downloadBtn">Download JSON</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+    const apparelList = $("#apparelList");
+    const favorList = $("#favorList");
+    const aTpl = $("#tplApparel");
+    const fTpl = $("#tplFavor");
+
+    function addApparel(data={}){
+      const node = aTpl.content.firstElementChild.cloneNode(true);
+      if(data.type) node.querySelector('[name="a_type"]').value = data.type;
+      if(data.method) node.querySelector('[name="a_method"]').value = data.method;
+      if(data.qty) node.querySelector('[name="a_qty"]').value = data.qty;
+      if(data.sizes) node.querySelector('[name="a_sizes"]').value = data.sizes;
+      node.querySelector('[data-remove]').addEventListener('click', ()=> node.remove());
+      apparelList.appendChild(node);
+    }
+    function addFavor(data={}){
+      const node = fTpl.content.firstElementChild.cloneNode(true);
+      if(data.type) node.querySelector('[name="f_type"]').value = data.type;
+      if(data.qty) node.querySelector('[name="f_qty"]').value = data.qty;
+      if(data.finish) node.querySelector('[name="f_finish"]').value = data.finish;
+      if(data.notes) node.querySelector('[name="f_notes"]').value = data.notes;
+      node.querySelector('[data-remove]').addEventListener('click', ()=> node.remove());
+      favorList.appendChild(node);
+    }
+
+    $("#addApparel").addEventListener('click', addApparel);
+    $("#addFavor").addEventListener('click', addFavor);
+    // Start with one of each row
+    addApparel(); addFavor();
+
+    const alertBox = $('#alert');
+    function showAlert(msg){
+      alertBox.textContent = msg;
+      alertBox.style.display = 'block';
+      setTimeout(()=>alertBox.style.display='none', 5000);
+    }
+    const toast = $('#toast');
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(()=> toast.style.display='none', 2600);
+    }
+
+    $('#saveDraft').addEventListener('click', ()=>{
+      localStorage.setItem('artfulIntakeDraft', JSON.stringify(collectData()));
+      showToast('Draft saved locally on this device.');
+    });
+
+    function collectData(){
+      const types = $$('input[name="types"]:checked').map(i=>i.value);
+      const data = {
+        primary:{
+          first: $('#first').value.trim(),
+          last: $('#last').value.trim(),
+          email: $('#email').value.trim(),
+          phone: $('#phone').value.trim()
+        },
+        overview:{
+          types,
+          event: $('#event').value.trim(),
+          deadline: $('#deadline').value,
+          colors: $('#colors').value.trim(),
+          style: $('#style').value.trim(),
+          budget: $('#budget').value.trim(),
+          rush: $('#rush').checked
+        },
+        apparel: $$('#apparelList [data-apparel]').map(a=> ({
+          type: $('[name="a_type"]', a).value,
+          method: $('[name="a_method"]', a).value,
+          qty: $('[name="a_qty"]', a).value,
+          sizes: $('[name="a_sizes"]', a).value.trim()
+        })),
+        favors: $$('#favorList [data-favor]').map(f=> ({
+          type: $('[name="f_type"]', f).value,
+          qty: $('[name="f_qty"]', f).value,
+          finish: $('[name="f_finish"]', f).value.trim(),
+          notes: $('[name="f_notes"]', f).value.trim()
+        })),
+        shoes:{
+          brand: $('#shoeBrand').value.trim(),
+          size: $('#shoeSize').value.trim(),
+          base: $('#shoeBase').value.trim(),
+          notes: $('#shoeNotes').value.trim()
+        },
+        uploads:{
+          files: Array.from($('#inspo').files).map(f=> ({name:f.name, size:f.size})),
+          links: $('#links').value.trim()
+        },
+        comments: $('#comments').value.trim(),
+        notice:{
+          apparel_shoes_prod_days: "7–10 business days",
+          other_customs_prod_days: "5–7 business days",
+          rush_policy: "$25 fee, 2–3 business days",
+          no_next_day: true
+        }
+      };
+      return data;
+    }
+
+    // Load draft if present
+    (function(){
+      const raw = localStorage.getItem('artfulIntakeDraft');
+      if(!raw) return;
+      try{
+        const d = JSON.parse(raw);
+        $('#first').value = d.primary.first||'';
+        $('#last').value = d.primary.last||'';
+        $('#email').value = d.primary.email||'';
+        $('#phone').value = d.primary.phone||'';
+
+        (d.overview?.types||[]).forEach(t=>{
+          const box = $$('input[name="types"]').find(i=> i.value===t);
+          if(box) box.checked = true;
+        });
+        $('#event').value = d.overview?.event||'';
+        $('#deadline').value = d.overview?.deadline||'';
+        $('#colors').value = d.overview?.colors||'';
+        $('#style').value = d.overview?.style||'';
+        $('#budget').value = d.overview?.budget||'';
+        $('#rush').checked = !!d.overview?.rush;
+
+        apparelList.innerHTML = '';
+        (d.apparel||[]).forEach(addApparel);
+        if((d.apparel||[]).length === 0) addApparel();
+
+        favorList.innerHTML = '';
+        (d.favors||[]).forEach(addFavor);
+        if((d.favors||[]).length === 0) addFavor();
+
+        $('#shoeBrand').value = d.shoes?.brand||'';
+        $('#shoeSize').value = d.shoes?.size||'';
+        $('#shoeBase').value = d.shoes?.base||'';
+        $('#shoeNotes').value = d.shoes?.notes||'';
+
+        $('#links').value = d.uploads?.links||'';
+        $('#comments').value = d.comments||'';
+
+        showToast('Loaded your previous draft.');
+      }catch(e){}
+    })();
+
+    // Preview dialog
+    const dlg = $('#previewDlg');
+    $('#previewBtn').addEventListener('click', ()=>{
+      const d = collectData();
+      const block = (title, val) => `<div class='col-12'><strong>${title}:</strong> ${val || '—'}</div>`;
+      const html = `
+        <div class="grid">
+          ${block('Name', (d.primary.first||'') + ' ' + (d.primary.last||''))}
+          ${block('Contact', (d.primary.email||'') + (d.primary.phone? '; ' + d.primary.phone : ''))}
+          ${block('Project Type', (d.overview.types||[]).join(', '))}
+          ${block('Event/Theme', d.overview.event)}
+          ${block('Colors', d.overview.colors)}
+          ${block('Style', d.overview.style)}
+          ${block('Need-by', d.overview.deadline)}
+          ${block('Budget', d.overview.budget ? ('$' + d.overview.budget) : '')}
+          ${block('Rush', d.overview.rush ? 'Yes' : 'No')}
+          <div class="col-12"><strong>Apparel:</strong>
+            <ul>${(d.apparel||[]).map(a=>`<li>${a.type||'—'} — ${a.method||'—'} • Qty ${a.qty||'—'}${a.sizes? ' • ' + a.sizes : ''}</li>`).join('')}</ul>
+          </div>
+          <div class="col-12"><strong>Party Favors:</strong>
+            <ul>${(d.favors||[]).map(f=>`<li>${f.type||'—'} • Qty ${f.qty||'—'}${f.finish? ' • ' + f.finish : ''}${f.notes? ' • ' + f.notes : ''}</li>`).join('')}</ul>
+          </div>
+          ${block('Shoe Brand/Model', d.shoes.brand)}
+          ${block('Shoe Size', d.shoes.size)}
+          ${block('Shoe Base', d.shoes.base)}
+          ${block('Shoe Notes', d.shoes.notes)}
+          ${block('Links', d.uploads.links)}
+          ${block('Files (names only)', (d.uploads.files||[]).map(f=>f.name).join(', '))}
+          ${block('Comments', d.comments)}
+          ${block('Production Notice', 'Apparel/Shoes: 7–10 biz days • Other customs: 5–7 biz days • Rush: $25 / 2–3 days • No next day orders')}
+        </div>`;
+      $('#previewContent').innerHTML = html;
+      dlg.showModal();
+    });
+    $('#closePreview').addEventListener('click', ()=> dlg.close());
+    $('#printBtn').addEventListener('click', ()=> window.print());
+    $('#downloadBtn').addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(collectData(), null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'artful-impressions-intake.json'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 2500);
+    });
+
+    // Submit: validate, attach JSON payload (for email), and POST the JSON to Google Apps Script (for Sheets)
+    $('#intakeForm').addEventListener('submit', e=>{
+      const bad = $$('input:invalid, select:invalid, textarea:invalid');
+      if(bad.length || !$('#terms').checked){
+        e.preventDefault();
+        showAlert(!$('#terms').checked ? 'Please confirm the terms to continue.' : 'Please complete all required fields.');
+        (bad[0] || $('#terms')).focus();
+        return;
+      }
+      const json = JSON.stringify(collectData(), null, 2);
+      $('#payload_json').value = json;
+
+      // Fire-and-forget to Google Apps Script (so the normal email submit can proceed)
+      const url = $('#apps_script_url').value.trim();
+      if(url && url.startsWith('http')){
+        try{
+          fetch(url, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: json});
+        }catch(err){/* ignore */}
+      }
+      // allow form to continue to FormSubmit
+    });
+  </script>
+</body>
+</html>
